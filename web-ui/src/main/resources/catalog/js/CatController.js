@@ -1753,6 +1753,14 @@
       // login url for inline signin form in top toolbar
       $scope.signInFormAction = "../../signin#" + $location.url();
 
+      $scope.getSignInUrl = function () {
+        if (!isShowLoginAsLink && !$scope.isDisableLoginForm && $scope.isIntranet) {
+          return $scope.gnCfg.mods.authentication.signinUrl;
+        } else {
+          return "catalog.signin?redirect=" + encodeURIComponent($location.url());
+        }
+      };
+
       // when the login input have focus, do not close the dropdown/popup
       $scope.focusLoginPopup = function () {
         $(".signin-dropdown #inputUsername, .signin-dropdown #inputPassword").one(
