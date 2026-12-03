@@ -1754,7 +1754,7 @@
       $scope.signInFormAction = "../../signin#" + $location.url();
 
       $scope.getSignInUrl = function () {
-        if (!isShowLoginAsLink && !$scope.isDisableLoginForm && $scope.isIntranet) {
+        if (!$scope.isShowLoginAsLink && !$scope.isDisableLoginForm && $scope.isIntranet) {
           return $scope.gnCfg.mods.authentication.signinUrl;
         } else {
           return "catalog.signin?redirect=" + encodeURIComponent($location.url());
