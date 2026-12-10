@@ -36,7 +36,7 @@
       class="alert alert-warning"
       data-ng-hide="!mdView.loadDetailsFinished || mdView.current.record"
       data-translate=""
-      data-translate-values="{uuid: '{{recordIdentifierRequested | htmlToPlaintext}}', url: '{{url | encodeURIComponent}}', signinUrl: '{{getSignInUrl()}}'}"
+      data-translate-values="{uuid: (recordIdentifierRequested | htmlToPlaintext), url: (url | encodeURIComponent), signinUrl: getSignInUrl()}"
     >
       recordNotFound
     </div>

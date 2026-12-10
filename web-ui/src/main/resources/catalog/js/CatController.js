@@ -1753,11 +1753,18 @@
       // login url for inline signin form in top toolbar
       $scope.signInFormAction = "../../signin#" + $location.url();
 
+      // Shibboleth SSO sign in (same condition as the top toolbar Sign in button)
+      function isShibbolethSignIn() {
+        return (
+          !$scope.isShowLoginAsLink && !$scope.isDisableLoginForm && $scope.isIntranet
+        );
+      }
+
       $scope.getSignInUrl = function () {
-        if (!$scope.isShowLoginAsLink && !$scope.isDisableLoginForm && $scope.isIntranet) {
+        if (isShibbolethSignIn()) {
           return $scope.gnCfg.mods.authentication.signinUrl;
         } else {
-          return "catalog.signin?redirect=" + encodeURIComponent($location.url());
+          return "catalog.signin?redirect=" + encodeURIComponent(window.location.href);
         }
       };
 
