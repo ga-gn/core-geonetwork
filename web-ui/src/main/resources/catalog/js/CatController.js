@@ -1754,18 +1754,10 @@
       $scope.signInFormAction = "../../signin#" + $location.url();
 
       // Shibboleth SSO sign in (same condition as the top toolbar Sign in button)
-      function isShibbolethSignIn() {
+      $scope.isShibbolethSignIn = function () {
         return (
           !$scope.isShowLoginAsLink && !$scope.isDisableLoginForm && $scope.isIntranet
         );
-      }
-
-      $scope.getSignInUrl = function () {
-        if (isShibbolethSignIn()) {
-          return $scope.gnCfg.mods.authentication.signinUrl;
-        } else {
-          return "catalog.signin?redirect=" + encodeURIComponent(window.location.href);
-        }
       };
 
       // when the login input have focus, do not close the dropdown/popup

@@ -32,13 +32,24 @@
   </div>
 
   <div class="container">
+    <!-- Record not found: with a Shibboleth sign in link (intranet) or without -->
     <div
       class="alert alert-warning"
+      data-ng-if="isShibbolethSignIn()"
       data-ng-hide="!mdView.loadDetailsFinished || mdView.current.record"
       data-translate=""
-      data-translate-values="{uuid: (recordIdentifierRequested | htmlToPlaintext), url: (url | encodeURIComponent), signinUrl: getSignInUrl()}"
+      data-translate-values="{uuid: (recordIdentifierRequested | htmlToPlaintext), url: (url | encodeURIComponent), signinUrl: gnCfg.mods.authentication.signinUrl}"
     >
       recordNotFound
+    </div>
+    <div
+      class="alert alert-warning"
+      data-ng-if="!isShibbolethSignIn()"
+      data-ng-hide="!mdView.loadDetailsFinished || mdView.current.record"
+      data-translate=""
+      data-translate-values="{uuid: (recordIdentifierRequested | htmlToPlaintext)}"
+    >
+      recordNotFoundNoSignIn
     </div>
     <div class="row" data-ng-show="!mdView.loadDetailsFinished">
       <i class="fa fa-spinner fa-spin fa-3x fa-fw"></i>
