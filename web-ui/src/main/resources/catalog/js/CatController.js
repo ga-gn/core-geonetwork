@@ -1753,6 +1753,13 @@
       // login url for inline signin form in top toolbar
       $scope.signInFormAction = "../../signin#" + $location.url();
 
+      // Shibboleth SSO sign in (same condition as the top toolbar Sign in button)
+      $scope.isShibbolethSignIn = function () {
+        return (
+          !$scope.isShowLoginAsLink && !$scope.isDisableLoginForm && $scope.isIntranet
+        );
+      };
+
       // when the login input have focus, do not close the dropdown/popup
       $scope.focusLoginPopup = function () {
         $(".signin-dropdown #inputUsername, .signin-dropdown #inputPassword").one(
